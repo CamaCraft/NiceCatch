@@ -1,74 +1,60 @@
-# 🎣 Nice Catch
+# Nice Catch
 
-NOTICE: This mod is in Beta. There will be many bugs! Please report all bugs on the issue tracker!
+Nice Catch turns fishing into an ecosystem. There is no minigame screen and no loot table pretending to be a fish: real fish live in the water, notice your bobber, work up the nerve to bite and fight back on the line with 3D physics. Every fish has its own size, weight and traits, and when you land a monster you carry it in both arms for everyone to see. Rod, net, trap, or a fishing line tied to an arrow. Forge 1.20.1, both sides; rods, fish and bobbers are never replaced.
 
-## Overview
-Nice Catch turns fishing into an ecosystem. There is no minigame screen and no invisible loot table pretending to be a fish: real fish live in the water, notice your bobber, work up the nerve to bite, and fight back on the line with real 3D physics. Every individual fish has its own size, weight, and personality (some are born feisty, some cosmic), and when you finally land the monster, you carry it in both arms for everyone to see. Rod, net, trap, or a fishing line tied to an arrow: pick your method.
+Needs [Camafy](https://github.com/Camawama/Camafy) 0.1.89 or later (below 0.2). Optional: Aquaculture 2 (bait, hooks, line and rods join the fight; fish mounts show the caught fish). Works on Valkyrien Skies ships, in VS Genesis' and Ad Astra's low gravity and on Streams Reflowing's rivers, all through Camafy. GPL-3.0.
+
+## Install
+
+The jar and Camafy's into `mods` on the server and every client. Config: `<world>/serverconfig/nicecatch-server.toml`, `config/nicecatch-client.toml`.
 
 ## Features
 
-### The Cast & The Fight
-- 🎯 **Charge Casting:** Tap right-click for a flick cast at your feet, or hold it and release on the sweeping power bar to send the bobber flying well past vanilla range. Don't hold it forever: the rod is steady at first, starts to tremble after about two seconds and shakes clearly by five, and a cast held that long wanders off your aim. The bar and the tremble are the same as Better Toss's charged throws.
-- ⚡ **Directional Hook-Set:** When a fish bites, the HUD tells you which way to strike: grip the rod (hold right-click) and **yank LEFT or RIGHT** inside the reaction window. Yank the wrong way and the hook pulls straight out of its mouth.
-- 🌀 **The Reel Is Your Mouse:** Spin the mouse in circles to crank (shaking back and forth won't fool it), pull straight up to lift the rod. Holding the button alone reels nothing; the crank is the reel. (An accessibility option restores hold-to-reel.)
-- 🐟 **Five Fighting Tactics:** A hooked fish cycles through holding, thrashing, boring away, sounding for the bottom, and charging straight back at you, and the HUD coaches the right response to each. Line tension climbs green → gold → red; max it out and the line snaps.
-- 💪 **Stamina War:** Every crank tires the fish and every run burns its reserves, but slack lets it rest. Fish weight sets the depth of those reserves: under 5 lbs comes in easy, 10-15 lbs is a genuine battle, and past 15 lbs you are in for a long war.
-- 🧭 **True 3D Reeling:** A fish below you is hauled upward, a diagonal fish moves along the diagonal, and fights are winnable from cliffs, bridges, and boat decks. Deep divers must genuinely be lifted before they can be landed.
-- 🎥 **Cinematic Feel:** The camera locks on and tracks the fish, the rod bends with tension, judders through runs, whips on the cast, and rises as you lift, plus reel clicks, line stripping off the spool, and the rod creaking near the snapping point.
+### The cast and the fight
+- **Charge casting**: tap right-click for a flick cast at your feet, or hold it and release on the sweeping power bar to send the bobber well past vanilla range (`casting`). Held too long the rod trembles, after about two seconds, clearly by five, and the cast wanders off your aim (`castSteadyTicks`, `castShakyTicks`, `castMaxWanderDegrees`; the client's `castTremble`). Spectators and the dead cast nothing.
+- **Directional hook-set**: when a fish bites the HUD says which way to strike; grip the rod and yank left or right inside the window, or the hook pulls out (`bite`: `directionalHookSet`, `biteWindowTicks`).
+- **The reel is your mouse**: circle the mouse to crank, pull up to lift the rod; holding the button alone reels nothing (`requireCircularMotion` off restores hold-to-reel). Scroll reels too (`scrollReelPerNotch`).
+- **Five tactics**: a hooked fish holds, thrashes, bores away, sounds for the bottom and charges back, and the HUD coaches each. Line tension climbs green, gold, red; max it and the line snaps (`tension`, `fight`, `line`). Every crank tires the fish and slack lets it rest; weight sets its reserves (`weightEndurance`).
+- **True 3D reeling**: a fish below you is hauled up, a diagonal one along the diagonal; fights are winnable from cliffs, bridges and decks.
+- **Feel**: the camera tracks the fish, the rod bends, judders and whips, with reel clicks, line stripping and the rod creaking near the snap (client: `cameraFollowFish`, `cameraShake`, `reelFovMultiplier`, `rodAnimationsEnabled`).
+- **Cut the line** with its key (Z by default).
 
-### Living Fish
-- 🧠 **Curiosity, Not Magnetism:** Fish accumulate interest in your bobber over time: some investigate at once, some circle warily, some ignore it and come around on a later cast. Chumming the water with food genuinely improves a spot.
-- 🐠 **Species Personalities:** Boldness, curiosity, bite eagerness, fight strength, stamina, preferred depth, and cover affinity are per-species profiles (fully config-overridable). Little schoolers dart about in open water; big wary fish lurk in kelp and seagrass.
-- 🦈 **Predators Hunt:** Predatory species chase down and eat much smaller fish. Prey flees, schools scatter, and the water settles again. Fish habituate: a crowded pond calms down instead of thrashing itself frantic forever.
-- 🤫 **Fieldcraft:** Sneaking makes you invisible to fish on land. Swimming straight at them sends them bolting, every time. Boats, splashing, and sword swings all spook the water.
-- 🌨️ **Environment Matters:** Snowy-cold water makes fish sluggish and slow to bite. Fish idle organically (cruising, loitering, drifting between depths, hiding in vegetation) and pitch their bodies up and down as they swim.
-- 🐡 **Schools That Feel Real:** Fish spawn in proper shoals (boids schooling included), and a supplemental spawner keeps the water around you naturally stocked without touching mob caps or other mobs' spawning.
+### Living fish
+Fish gain interest in your bobber over time; some investigate at once, some circle, some come round on a later cast; chumming the water with food improves a spot (`fishAI`: `interestRadius`, `foodAttractRadius`). Boldness, curiosity, bite eagerness, fight strength, stamina, depth and cover affinity are per-species profiles (`species`, config strings such as `minecraft:salmon=boldness:0.45,strength:1.2,predator:true,...`; Unusual Fish Mod and Upgrade Aquatic are wired up). Predators hunt much smaller fish. Fish hear the world as sculk sensors do (`vibration`): footsteps, swimming, splashes and sword swings spook them, sneaking is silent, wool blocks the signal; swimming straight at them sends them bolting. Cold water makes them sluggish. Schools spawn as shoals with boids, and a supplemental spawner keeps the water round you stocked without touching mob caps (`spawning`).
 
-### Every Fish Is Different
-- ⚖️ **Weight & Size:** Every fish, modded ones included, rolls its own body size, hitbox and model both. Weight comes from real body volume, shows on the catch line and the item tooltip (lbs by default, kg configurable), and smaller salmon genuinely are lighter, easier fights.
-- ✨ **25+ Born Traits:** Feisty fish thrash harder, Tough ones strain the line, Slippery ones spit the hook faster, Cunning ones love the charge, Lucky ones pay bonus XP, and the rare aura fish (Verdant, Glimmering, Molten, Ghostly, Abyssal, Cosmic, Ancient) visibly shimmer in the water so you know exactly which one to cast at. Trait fish gleam with the enchantment glint, and traits are named in color on the tooltip. The system is modular: a new trait is one line of registration.
-- 🏋️ **Show Off the Catch:** A held fish renders as the actual fish, in first and third person. A small one dangles by the tail from your outstretched hand; an 8+ pounder is hefted across both arms, scaled to the real individual you caught.
-- 🔄 **Catch & Release:** Toss a fresh catch back into water and the exact same fish swims away: same size, same weight, same traits.
+### Every fish is different
+Every fish, modded ones included, rolls its own body size, hitbox and model; weight comes from body volume and shows on the catch line and the tooltip (`weight`: `weightUnit` lbs or kg). Twenty-five born traits: Feisty, Tough, Slippery, Cunning, Lucky and the rare aura fish (Verdant, Glimmering, Molten, Ghostly, Abyssal, Cosmic, Ancient), which shimmer in the water; trait fish gleam and name their traits in colour. A held fish renders as the fish itself, dangling by the tail or hefted across both arms by its weight (`fishCarryEnabled`, `fishCarrySettledPose`). Toss a fresh catch back and the same fish swims away.
 
-### More Ways To Fish
-- 🥅 **Fishing Net:** Sweep it through the shallows to scoop small fish by surprise. Approach from behind (or while they're eyeing someone's bobber), because a fish that sees the sweep coming evades, and trophies burst straight out of the mesh. **Teamwork:** netting a fish another player has hooked lands the catch for them instantly.
-- 🪤 **Fish Trap:** A passive, placeable trap with a real inventory: bait slot on the left (any food, or Aquaculture worms and leeches), the haul on the right. Bait draws fish over to nose around it, which is exactly how they get caught. Deliberately slow; it will never outfish a rod.
-- 🏹 **Fishing Line Arrow:** An arrow with line attached, fired from any bow. Strike a fish and the reel fight begins at range, and a speared fish tires fast and never recovers on slack.
-- 🚤 **Boat Trolling:** Line pays out audibly as you drift away from the bobber, and at the end of the spool the bobber trails behind your boat instead of snapping back. Fish can chase and bite a moving lure.
-- 🧍 **Hooked a Player?** They're told on screen how to escape: digging in (sneaking) anchors them against the drag, and holding it breaks the line. Hooked mobs get reeled with real physics (on land, up cliffs, over ledges), and the bigger the animal, the harder it drags.
+### More ways to fish
+- **Fishing Net**: sweep it through the shallows to scoop small fish by surprise; a fish that sees the sweep coming evades, trophies burst out; netting a fish another player has hooked lands it for them (`net`). A water bucket scoops a free-swimming fish by the net's odds (`bucketScoopsLikeNet`); netting gives Tactical Fishing (`netAwardsTacticalFishing`).
+- **Fish Trap**: a placeable trap with a bait slot (any food, or Aquaculture's worms and leeches) and a haul; deliberately slow (`trap`).
+- **Fishing Line Arrow**: fired from any bow; strike a fish and the reel fight begins at range (`lineArrow`).
+- **Rod Stand**: holds a rod and rings a bell on a bite; **Fish Tank**: real water and the real fish, swimming its own AI (stocked from a caught fish, a bucket or a spawn egg); **Bubble Jet**: a horizontal bubble column that pushes sideways under water (`blocks`: `bubbleJetPush`, `bubbleJetRange`).
+- **Boat trolling**: line pays out as you drift and the bobber trails behind the boat at the end of the spool (`spoolDragEnabled`); the bobber drifts with a river's current (`bobberCurrentDrift`).
+- **Hooked a player or a mob?** A player is told how to escape (sneaking digs in, holding it breaks the line); mobs are reeled with real physics, the bigger the harder (`entityCatch`). A player a minigame protects can't be hooked.
 
-### Quality of Life
-- 🐛 **No Fake Fish:** Fish items only come from actual fish. Fishless water still yields junk and treasure, vanilla-style.
-- 🚪 **Vanilla-Friendly:** Right-clicking doors, chests, and villagers while holding a rod works exactly like vanilla. Rods and bobbers are never replaced.
-- 🧗 **Honest Physics:** The reeled bobber climbs up and over terrain instead of phasing through it, and the hook-set, bites, and fights are fully server-authoritative for multiplayer.
-- 📊 **Trophy Text:** The catch line announces name, weight, and traits the moment you land it.
+### Enchantments
+Alluring, Auto Attract, Iron Line, Long Cast, Quick Reel and Sure Hook, for rods.
 
-## Requirements
-- Minecraft 1.20.1 with Forge 47.4 or newer, on the server and every client.
-- [Camafy](https://www.curseforge.com/minecraft/mc-mods/camafy) 0.1.89 or newer (required).
-- Optional: Aquaculture 2 (bait, hooks, line and rods join the fight). Works on Valkyrien Skies ships (fish hear and see a player on a deck), in VS Genesis' and Ad Astra's low gravity, and on Streams Reflowing's rivers.
+### Quality of life
+Fish items come only from real fish; fishless water still yields junk and treasure (`loot`: `removeFishFromLoot`). Doors, chests and villagers work as in vanilla with a rod in hand. The reeled bobber climbs over terrain; bites, hook-sets and fights are server-authoritative, and a client's reel packets are counted once a tick.
 
 ## Commands
-`/nicecatch` (operator level 2, or the permission `nicecatch.command.nicecatch` from a permissions mod such as LuckPerms): `summon <fish> [count] [weightLbs] [traits]` spawns living fish, `give <fish> [weightLbs] [traits]` gives one as an item, `inspect` shows the fish you look at, `traits` lists every trait.
+
+`/nicecatch` needs operator level 2, or `nicecatch.command.nicecatch` from a permissions mod (LuckPerms, through Camafy's `Permissions`): `summon <fish> [count] [weightLbs] [traits]` spawns living fish, `give <fish> [weightLbs] [traits]` gives one as an item, `inspect` shows the fish you look at, `traits` lists every trait.
 
 ## Configuration
-Nearly everything is tunable in the server config: cast power, when a held cast starts to shake and how far it wanders, bite windows and the directional hook-set, every fight number (line length, tension, fatigue, weight-endurance curve), fish AI (interest, scare ranges, schooling, habitat, predation, food attraction, cold-biome bite rates), spawning (school sizes, supplemental spawner targets), size variance and the trait lottery, net and trap balance, and per-species profiles as simple config strings (`minecraft:salmon=boldness:0.45,strength:1.2,predator:true,...`), including per-species size bands, which is how Aquaculture's tiny tuna grows to trophy size. The client config covers reel sensitivity, camera follow and shake, FOV zoom, rod animations (and how much the rod trembles), fish carrying, HUD hints, the hook-set yank threshold, and `requireCircularMotion` (accessibility: reel by holding instead of circling).
 
-## Compatibility
-Nice Catch never replaces rods, fish, or bobbers. It intercepts the click, invokes the rod's own `use()` logic, and steers the resulting `FishingHook`, so **any rod** providing the `fishing_rod_cast` tool action just works, and any modded fish can be whitelisted into the full AI with a config entry (Unusual Fish Mod and Upgrade Aquatic are wired up out of the box, sharks and pike as predators included).
+`<world>/serverconfig/nicecatch-server.toml`, sections `casting`, `bite`, `fight`, `tension`, `line`, `fish`, `fishAI`, `species`, `spawning`, `weight`, `vibration`, `net`, `trap`, `lineArrow`, `entityCatch`, `loot`, `blocks`, `aquaculture`, `meta`. `config/nicecatch-client.toml`: `reelSensitivity`, `requireCircularMotion`, the camera and FOV, the rod animations and tremble, the fish carry, `showHints`, `hookSetJoltDegrees`. Every key is explained beside its value; `configVersion` moves untouched old defaults to new ones.
 
-**Aquaculture 2** gets deep, fully optional integration: bait speeds up interest and bites, hooks change nibble conversion and line tension (the double hook meaningfully doubles catches), fishing line delays the snap, higher rod tiers reel harder, worms and leeches bait the fish trap, and fish mounts keep a mounted fish's aura shimmering, show its weight and traits on hover, and display it at its true caught size. None of it is required; the mod runs fine without Aquaculture installed.
+## Aquaculture
 
-## Docs
-- `instructions.md` walks through the whole reel game if you're lost on the controls.
-- `needed_textures.md` lists the HUD art that's still placeholder colored bars.
-- `changelog.txt` tracks everything in Keep-a-Changelog format.
+Fully optional: bait speeds up interest and bites, hooks change nibble conversion and tension (the double hook doubles catches), fishing line delays the snap, higher rod tiers reel harder, worms and leeches bait the trap, and fish mounts keep a mounted fish's aura, weight and size.
 
-🎣 Tight lines!
+## Building
 
-## License & Use
-This project, Nice Catch, is licensed under the GNU General Public License v3.0 (GPLv3). This means:
+Java 17, Forge 1.20.1: `./gradlew build` after Camafy's `./gradlew publishToMavenLocal`; the jar lands in `build/libs`. `instructions.md` walks through the reel game; `needed_textures.md` lists the HUD art still drawn as coloured bars; `changelog.txt` is the history.
 
-* You may copy, distribute, and modify this software as long as any derivative work is also licensed under the GPLv3.
-* Any software that incorporates code from this project must also be released under the GPLv3.
-* The source code must be made available with any distributed version of this software or any derivatives.
+## Licence
+
+GPL-3.0.
