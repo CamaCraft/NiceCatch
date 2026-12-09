@@ -2,6 +2,9 @@
 
 A cast-to-catch walkthrough of every phase, what your inputs do, and why.
 
+"Right-click" below is the Rod Control key, the right mouse button unless you moved it in the controls (category
+Nice Catch); Cut the Line (Z) snips the line and gives the fish up at any time.
+
 ## 1. Casting
 
 Hold **right-click** with a rod while aiming at nothing. The bar above your hotbar sweeps
