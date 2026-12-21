@@ -12,6 +12,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
@@ -80,15 +81,18 @@ public final class FishSpawner
             double dist = 24.0D + random.nextDouble() * Math.max(1.0D, radius - 24.0D);
             int x = (int) Math.round(player.getX() + Math.cos(angle) * dist);
             int z = (int) Math.round(player.getZ() + Math.sin(angle) * dist);
-            if (!level.hasChunkAt(new BlockPos(x, level.getSeaLevel(), z))) continue;
+            // Only a chunk that is fully there: hasChunkAt also says yes to one still being generated, and reading
+            // its height would hold the server tick until that chunk is done.
+            LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+            if (chunk == null) continue;
 
             // Find the water surface, then make sure the column is deep enough to live in.
-            int surfaceY = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            int surfaceY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
             BlockPos surface = new BlockPos(x, surfaceY, z);
-            if (!level.getFluidState(surface).is(FluidTags.WATER)) continue;
+            if (!chunk.getFluidState(surface).is(FluidTags.WATER)) continue;
             int depth = 0;
             while (depth < MAX_SPAWN_DEPTH
-                    && level.getFluidState(surface.below(depth + 1)).is(FluidTags.WATER)) {
+                    && chunk.getFluidState(surface.below(depth + 1)).is(FluidTags.WATER)) {
                 depth++;
             }
             if (depth < MIN_DEPTH) continue;
@@ -120,6 +124,8 @@ public final class FishSpawner
         for (int i = 0; i < size; i++) {
             BlockPos memberPos = i == 0 ? pos : pos.offset(
                     random.nextInt(5) - 2, random.nextInt(3) - 1, random.nextInt(5) - 2);
+            // A school member two blocks over can be in the next chunk, which may not be there yet.
+            if (level.getChunkSource().getChunkNow(memberPos.getX() >> 4, memberPos.getZ() >> 4) == null) continue;
             if (!level.getFluidState(memberPos).is(FluidTags.WATER)) continue;
 
             var entity = data.type.create(level);
