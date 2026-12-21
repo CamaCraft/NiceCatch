@@ -3,6 +3,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.5] - 2026-12-12
+
+### Fixed (the extra fish spawner beside land still being generated, 1.1.5, 2026-12-12)
+- **The extra fish spawner no longer waits for a chunk that is still being generated.** It picked a column 24 blocks or
+  more from a player and asked `hasChunkAt` first, which also says yes to a chunk whose generation is under way; the
+  height read that followed then held the server tick until that chunk was finished (seconds beside a player flying into
+  new land). The spawner now takes the chunk with `getChunkNow`, reads the surface and the water column from it, and
+  skips the try when the chunk is not fully there; a school member that would land in a neighbouring chunk that is not
+  there is skipped as well (`server.FishSpawner`). Where fish spawn and how many is unchanged.
+
 ## [1.1.4] - 2026-11-23
 
 ### Fixed (a spectator holding a rod, 1.1.4, 2026-11-23)
