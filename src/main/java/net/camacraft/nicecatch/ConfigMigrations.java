@@ -4,13 +4,11 @@ import net.camacraft.camafy.config.ConfigMigrator;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 /**
- * Kills the oldest foot-gun in the project: Forge server configs live per-world, and an
- * existing world keeps whatever value a key had when it was first written — so every time
- * a shipped default was retuned, old worlds silently played on stale numbers until someone
- * hand-edited a toml. Now each config file carries a version stamp; when a file from an
- * older generation loads, any value STILL SITTING ON ITS OLD DEFAULT is moved to the new
- * one. A value the user customized never matches the old default, so it is never touched.
- * (Camafy's ConfigMigrator does the loading, the check and the stamp; this is just the table.)
+ * Forge server configs live per world, and an existing world keeps whatever value a key had when it was first
+ * written, so a retuned default does not reach old worlds. Each config file carries a version stamp; when a file
+ * from an older version loads, any value still on its old default is moved to the new one. A value the user
+ * customized never matches the old default, so it is never touched. (Camafy's ConfigMigrator does the loading,
+ * the check and the stamp; this is just the table.)
  */
 public final class ConfigMigrations
 {

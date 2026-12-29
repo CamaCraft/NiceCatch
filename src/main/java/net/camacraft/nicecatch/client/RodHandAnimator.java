@@ -42,7 +42,7 @@ public final class RodHandAnimator
         float pt = event.getPartialTick();
         float t = mc.player.tickCount + pt;
 
-        // Sign convention (playtested): positive X-rotation raises the rod tip, negative
+        // Sign convention: positive X-rotation raises the rod tip, negative
         // dips it toward the water.
 
         // The forward whip of a just-released cast plays over whatever phase follows.

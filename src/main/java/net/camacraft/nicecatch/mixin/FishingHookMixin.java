@@ -222,7 +222,7 @@ public abstract class FishingHookMixin
      * hard vanilla wall moves out to line.rodRangeLimit. Server-only call site: the client
      * short-circuits before shouldStopFishing, so reading server config here is safe.
      */
-    @ModifyConstant(method = "shouldStopFishing", constant = @Constant(doubleValue = 1024.0D))
+    @ModifyConstant(method = "shouldStopFishing", constant = @Constant(doubleValue = 1024.0D), require = 0)
     private double nicecatch$rodRangeLimit(double vanilla)
     {
         double limit = NiceCatchConfig.SERVER.rodRangeLimit.get();

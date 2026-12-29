@@ -25,13 +25,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * and never touch the dispatcher's shared quaternion instance. Only a bobber hooked into a fish
  * (a WaterAnimal) is affected; a thrown bobber or an item snag renders exactly as vanilla.
  */
-@Mixin(FishingHookRenderer.class)
+@Mixin(value = FishingHookRenderer.class, priority = 900)
 public abstract class FishingHookRendererMixin
 {
     @Redirect(
             method = "render",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;cameraOrientation()Lorg/joml/Quaternionf;"))
+                    target = "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;cameraOrientation()Lorg/joml/Quaternionf;"), require = 0)
     private Quaternionf nicecatch$tiltHookIntoMouth(EntityRenderDispatcher dispatcher,
                                                     FishingHook hook, float entityYaw, float partialTicks,
                                                     PoseStack poseStack, MultiBufferSource buffer, int light)

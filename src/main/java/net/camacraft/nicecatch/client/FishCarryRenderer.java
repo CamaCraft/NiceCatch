@@ -64,9 +64,9 @@ public final class FishCarryRenderer
     /**
      * Dangle, third person: the item socket tilts with the outstretched arm (xRot -0.75 rad
      * = -43 degrees — see HumanoidModelMixin.holdOut), so counter-rotate by exactly that to
-     * make the fish hang plumb from the fist instead of angling with the arm. Sign settled
-     * by playtest: +43 rotated the hang the wrong way, all the way to horizontal
-     * nose-forward (43 + 47 = 90 from vertical) — negative brings it to plumb. Tracks
+     * make the fish hang plumb from the fist instead of angling with the arm. The sign matters:
+     * +43 turns the hang the wrong way, all the way to horizontal nose-forward
+     * (43 + 47 = 90 from vertical); negative brings it to plumb. Tracks
      * holdOut's arm angle; change them together.
      */
     private static final float DANGLE_ARM_COUNTER = -43.0F;
@@ -171,7 +171,7 @@ public final class FishCarryRenderer
                 pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
             }
             // Toward the chest's center line (this sign centers it; flipped, it doubles the
-            // offset the user saw).
+            // offset).
             pose.translate((leftHand ? -1.0D : 1.0D) * CARRY_CENTER, 0.0D, 0.0D);
             // The type's own height, not the dummy's box: the dummy is sized by the size lottery of
             // whatever UUID it was made with (see FishSizing), which differs per session.

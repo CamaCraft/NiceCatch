@@ -122,9 +122,8 @@ public final class FishVibrations
         double radius = NiceCatchConfig.SERVER.vibrationScareRadius.get() * (loud ? 1.5D : 1.0D);
         // A player seated on a Valkyrien Skies ship is in the shipyard (x near -28,000,000), and so is every event
         // they make: take it to where the ship really is. VS answers entity queries and distances with a shipyard
-        // point as if it were at the ship, so the fish beside the ship were found, and the occlusion line from the
-        // shipyard to them crossed 31 million blocks, generating every chunk on the way (the owner's 2026-10-29
-        // trip to space and back: 40 s server ticks, then the heap ran out).
+        // point as if it were at the ship, so the fish beside the ship would be found, and the occlusion line from the
+        // shipyard to them would cross 31 million blocks, generating every chunk on the way.
         Vec3 pos = Ships.toWorld(level, event.getEventPosition());
         double radiusSqr = radius * radius;
         AABB box = AABB.ofSize(pos, radius * 2.0D, radius * 2.0D, radius * 2.0D);
